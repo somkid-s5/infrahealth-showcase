@@ -456,3 +456,53 @@ footer{
     scroll-behavior:auto
   }
 }
+
+.sample-run {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 18px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.sample-run h3, .sample-run p {
+  margin-bottom: 0;
+}
+
+.sample-run p, .sample-run li span {
+  color: var(--muted);
+}
+
+.sample-run ul {
+  grid-column: 1 / -1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sample-run li {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding: 10px 0;
+}
+
+.sample-run li .sample-warning {
+  color: #ffd08a;
+}
+
+.sample-run button:disabled {
+  opacity: .62;
+}
+
+@media (max-width: 520px) {
+  .sample-run {
+    grid-template-columns: 1fr;
+  }
+}

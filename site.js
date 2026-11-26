@@ -18,6 +18,38 @@ for (const control of controls) {
   });
 }
 
+const runButton = document.querySelector("#sample-run");
+const runStatus = document.querySelector("#sample-status");
+const runResults = document.querySelector("#sample-results");
+const sampleTargets = [
+  { name: "Linux memory", state: "Healthy", detail: "40% available" },
+  { name: "Windows memory", state: "Warning", detail: "82% used · warning above 80%" },
+  { name: "HTTP status", state: "Healthy", detail: "HTTP 200" },
+];
+
+runButton.addEventListener("click", async () => {
+  runButton.disabled = true;
+  runResults.replaceChildren();
+  runResults.hidden = true;
+  runStatus.textContent = "Running simulated checks…";
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    await new Promise((resolve) => setTimeout(resolve, 550));
+  }
+  for (const target of sampleTargets) {
+    const row = document.createElement("li");
+    const name = document.createElement("strong");
+    const detail = document.createElement("span");
+    name.textContent = target.name;
+    detail.textContent = `${target.state} · ${target.detail}`;
+    if (target.state === "Warning") detail.className = "sample-warning";
+    row.append(name, detail);
+    runResults.append(row);
+  }
+  runResults.hidden = false;
+  runStatus.textContent = "Sample run complete. Two healthy checks and one warning.";
+  runButton.disabled = false;
+});
+
 async function updateReleaseLink() {
   try {
     const response = await fetch(new URL("./release.json", document.baseURI));

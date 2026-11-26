@@ -31,7 +31,7 @@ The Windows installer will be linked from the showcase download section when the
 | --- | --- | --- |
 | [![Morning Run dashboard](media/dashboard.webp)](media/dashboard-clip.mp4) | [![Systems workspace](media/systems.webp)](media/systems-clip.mp4) | [![Run history](media/history.webp)](media/history-clip.mp4) |
 
-The screenshots, clips, and browser walkthrough use simulated targets. The downloadable app opens with an empty configuration.
+The screenshots, clips, and browser walkthrough use simulated targets. The showcase also lets you run three sample checks and review their results. The downloadable app opens with an empty configuration.
 
 ## First run
 
