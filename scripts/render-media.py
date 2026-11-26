@@ -2,6 +2,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import subprocess
+import sys
 
 import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFont
@@ -12,9 +13,9 @@ FONT_DIR = Path(Path.home().anchor) / "Windows" / "Fonts"
 SCENES = [
     (5, "InfraHealth", "แอปตรวจสุขภาพระบบรอบเช้าบน Windows", None),
     (13, "ตรวจรอบเช้า", "ดูผลตรวจล่าสุด\nและหาชุดตรวจที่ต้องติดตาม", "dashboard"),
-    (14, "ระบบ", "ดูผลแยกตามเป้าหมาย\nและเปิดรายละเอียดที่พบ", "systems"),
+    (14, "ผลตรวจ", "ดูผลแยกตามเป้าหมาย\nและเปิดรายละเอียดที่พบ", "systems"),
     (13, "ประวัติการตรวจ", "เปิดผลตรวจรอบก่อน\nเพื่อเทียบกับผลล่าสุด", "history"),
-    (7, "เริ่มตรวจระบบของคุณ", "ติดตั้งบน Windows แล้วเพิ่มเป้าหมายแรก", None),
+    (7, "เริ่มตรวจระบบของคุณ", "ติดตั้งบน Windows แล้วเลือกตรวจเครื่องนี้", None),
 ]
 
 
@@ -89,9 +90,10 @@ def render_social():
 
 
 def main():
+    captures = Path(sys.argv[1]) if len(sys.argv) > 1 else MEDIA
     for seconds, title, description, screenshot in SCENES:
         if screenshot:
-            png = MEDIA / f"{screenshot}.png"
+            png = captures / f"{screenshot}.png"
             if png.exists():
                 with Image.open(png) as image:
                     image.save(MEDIA / f"{screenshot}.webp", quality=92)
