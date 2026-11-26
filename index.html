@@ -11,58 +11,102 @@
 <link rel="stylesheet" href="./style.css">
 <script defer src="./site.js"></script>
 </head>
-<body>
+<body class="showcase">
 <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
 <header class="top">
   <a class="brand" href="./" aria-label="หน้าแรก InfraHealth"><span class="brand-mark" aria-hidden="true">⌁</span>InfraHealth</a>
-  <nav aria-label="เมนูหลัก"><a href="#checks">ชุดตรวจ</a><a href="#demo">ทดลอง</a><a href="./docs/quick-start.html">คู่มือ</a></nav>
+  <nav aria-label="เมนูหลัก"><a href="#checks">ชุดตรวจ</a><a href="#screens">ภาพหน้าจอ</a><a href="#demo">ทดลอง</a><a href="./docs/quick-start.html">คู่มือ</a></nav>
   <a class="nav-download" href="#download">ดาวน์โหลด <span aria-hidden="true">↘</span></a>
 </header>
 <main id="main">
   <section class="hero wrap">
+    <div class="hero-atmosphere" aria-hidden="true"></div>
     <p class="eyebrow"><span></span> ตรวจสุขภาพระบบบน Windows</p>
-    <h1>เริ่มเช้าด้วย<br><em>ภาพรวมสุขภาพระบบ</em></h1>
+    <h1><span>เริ่มเช้าด้วย</span><em>ภาพรวมสุขภาพระบบ</em></h1>
     <p class="intro">สั่งตรวจเซิร์ฟเวอร์ ระบบไดเรกทอรี ฐานข้อมูล ฮาร์ดแวร์ และบริการแบบอ่านอย่างเดียวได้จากแอปเดียว</p>
     <div class="actions"><a class="button primary" href="#download">ดาวน์โหลดสำหรับ Windows <span aria-hidden="true">↓</span></a><a class="button secondary" href="#demo">ทดลองใช้งาน <span aria-hidden="true">↗</span></a></div>
-    <div class="product-frame"><img src="./media/dashboard.webp" alt="หน้าภาพรวมการตรวจรอบเช้าของ InfraHealth พร้อมผลตรวจจำลอง" width="1440" height="960"></div>
-    <p class="caption">ภาพรวมการตรวจรอบเช้าด้วยข้อมูลสมมติ</p>
-  </section>
-  <section class="checks wrap" id="checks">
-    <div class="section-title"><h2>รวมชุดตรวจรอบเช้าไว้ในแอปเดียว</h2><p>เพิ่มระบบที่คุณดูแล กำหนดบัญชีแบบอ่านอย่างเดียวให้กับเป้าหมายที่ต้องใช้ แล้วสั่งตรวจชุดที่เปิดใช้งานได้ทุกเมื่อ</p></div>
-    <div class="cards">
-      <article><span class="glyph" aria-hidden="true">▤</span><h3>หน่วยความจำเซิร์ฟเวอร์</h3><p>ดูปริมาณการใช้และหน่วยความจำที่ยังพร้อมใช้บนเซิร์ฟเวอร์ Windows และ Linux</p></article>
-      <article><span class="glyph" aria-hidden="true">⌘</span><h3>Active Directory</h3><p>ตรวจการเข้าถึงตัวควบคุมโดเมนและสถานะการจำลองข้อมูล</p></article>
-      <article><span class="glyph" aria-hidden="true">◉</span><h3>Oracle Database</h3><p>ตรวจสถานะ Listener ฐานข้อมูล และพื้นที่จัดเก็บของ Oracle</p></article>
-      <article><span class="glyph" aria-hidden="true">▦</span><h3>ฮาร์ดแวร์</h3><p>ตรวจสถานะตัวควบคุมและดูรายละเอียดความผิดปกติของชิ้นส่วน</p></article>
-      <article><span class="glyph" aria-hidden="true">↯</span><h3>การตรวจบริการ</h3><p>ตั้งเป้าหมายแยกสำหรับ WebLogic เครื่องและระบบไฟล์ผ่าน SSH การรับไฟล์ผ่าน SFTP และการตอบสนองของ HTTP</p></article>
-      <article><span class="glyph" aria-hidden="true">◷</span><h3>ประวัติการตรวจ</h3><p>เปิดดูผลย้อนหลัง ตรวจรายละเอียดที่พบ และส่งออกรายงาน</p></article>
+    <div class="hero-preview">
+      <figure class="product-frame" data-spotlight>
+        <div class="preview-bar">
+          <span class="preview-label"><span class="signal-dot" aria-hidden="true"></span> ผลตรวจรอบเช้า</span>
+          <span class="preview-tag">ข้อมูลสมมติ</span>
+        </div>
+        <div class="preview-image">
+          <img src="./media/dashboard.webp" alt="หน้าภาพรวมการตรวจรอบเช้าของ InfraHealth พร้อมผลตรวจจำลอง" width="1440" height="960" fetchpriority="high">
+        </div>
+        <figcaption class="preview-summary">
+          <span class="preview-label">สุขภาพระบบ · 10 เป้าหมาย</span>
+          <ul class="preview-statuses">
+            <li class="status-ok"><span class="signal-dot" aria-hidden="true"></span> 5 ปกติ</li>
+            <li class="status-warning"><span class="signal-dot" aria-hidden="true"></span> 4 เฝ้าระวัง</li>
+            <li class="status-critical"><span class="signal-dot" aria-hidden="true"></span> 1 วิกฤต</li>
+          </ul>
+        </figcaption>
+      </figure>
     </div>
   </section>
-  <section class="demo wrap" id="demo">
-    <div class="section-title"><h2>ลองดูว่าการตรวจรอบเช้าทำงานอย่างไร</h2><p>สำรวจหน้าจอจริงสามมุมมองด้วยข้อมูลสมมติ</p></div>
-    <div class="walkthrough">
-      <div class="steps" aria-label="หน้าจอสำหรับทดลอง">
+  <section class="checks wrap" id="checks">
+    <div class="section-title" data-reveal><h2>รวมชุดตรวจรอบเช้าไว้ในแอปเดียว</h2><p>เพิ่มระบบที่คุณดูแล กำหนดบัญชีแบบอ่านอย่างเดียวให้กับเป้าหมายที่ต้องใช้ แล้วสั่งตรวจชุดที่เปิดใช้งานได้ทุกเมื่อ</p></div>
+    <div class="cards">
+      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">▤</span><h3>หน่วยความจำเซิร์ฟเวอร์</h3><p>ดูปริมาณการใช้และหน่วยความจำที่ยังพร้อมใช้บนเซิร์ฟเวอร์ Windows และ Linux</p></article>
+      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">⌘</span><h3>Active Directory</h3><p>ตรวจการเข้าถึงตัวควบคุมโดเมนและสถานะการจำลองข้อมูล</p></article>
+      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">◉</span><h3>Oracle Database</h3><p>ตรวจสถานะ Listener ฐานข้อมูล และพื้นที่จัดเก็บของ Oracle</p></article>
+      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">▦</span><h3>ฮาร์ดแวร์</h3><p>ตรวจสถานะตัวควบคุมและดูรายละเอียดความผิดปกติของชิ้นส่วน</p></article>
+      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">↯</span><h3>การตรวจบริการ</h3><p>ตั้งเป้าหมายแยกสำหรับ WebLogic เครื่องและระบบไฟล์ผ่าน SSH การรับไฟล์ผ่าน SFTP และการตอบสนองของ HTTP</p></article>
+      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">◷</span><h3>ประวัติการตรวจ</h3><p>เปิดดูผลย้อนหลัง ตรวจรายละเอียดที่พบ และส่งออกรายงาน</p></article>
+    </div>
+  </section>
+  <section class="screens wrap" id="screens">
+    <div class="section-title" data-reveal>
+      <h2>ดูผลตรวจได้สามมุมมอง</h2>
+      <p>สลับดูภาพรวม เปิดผลแยกตามระบบ หรือย้อนดูประวัติจากหน้าจอจริงของแอป</p>
+    </div>
+    <div class="walkthrough" data-reveal>
+      <div class="steps" role="group" aria-label="หน้าจอสำหรับทดลอง">
         <button type="button" aria-pressed="true" data-step="dashboard">ภาพรวม</button>
         <button type="button" aria-pressed="false" data-step="systems">ระบบ</button>
         <button type="button" aria-pressed="false" data-step="history">ประวัติ</button>
+        <button type="button" id="expand-screen" class="expand-screen" aria-haspopup="dialog">ขยายภาพ <span aria-hidden="true">↗</span></button>
       </div>
-      <figure><img id="demo-image" src="./media/dashboard.webp" width="1440" height="960" alt="หน้าภาพรวมการตรวจรอบเช้า"><figcaption id="demo-caption" aria-live="polite">ดูผลตรวจรอบล่าสุดและหาชุดตรวจที่ต้องติดตาม</figcaption></figure>
+      <figure class="demo-screen">
+        <img id="demo-image" src="./media/dashboard.webp" width="1440" height="960" loading="lazy" alt="หน้าภาพรวมการตรวจรอบเช้า">
+        <figcaption id="demo-caption" aria-live="polite">ดูผลตรวจรอบล่าสุดและหาชุดตรวจที่ต้องติดตาม</figcaption>
+      </figure>
     </div>
-    <div class="sample-run">
-      <div><h3>ลองสั่งตรวจรอบเช้า</h3><p id="sample-status" role="status">สั่งตรวจเป้าหมายจำลองสามรายการแล้วดูผล</p></div>
-      <button id="sample-run" type="button" class="button secondary">เริ่มตรวจตัวอย่าง</button>
-      <ul id="sample-results" hidden></ul>
-    </div>
-    <video class="demo-video" controls preload="none" poster="./media/dashboard.webp" aria-label="วิดีโอแนะนำการใช้งาน InfraHealth">
-      <source src="./media/walkthrough.mp4" type="video/mp4">
-      <track default kind="captions" src="./media/walkthrough.vtt" srclang="th" label="ภาษาไทย">
-    </video>
   </section>
-  <section class="download wrap" id="download">
+  <section class="demo wrap" id="demo">
+    <div class="section-title" data-reveal>
+      <h2>ลองตรวจรอบเช้าได้เลย</h2>
+      <p>กดตรวจตัวอย่างเพื่อดูว่าผลปกติและผลที่ควรติดตามแสดงต่างกันอย่างไร</p>
+    </div>
+    <div class="demo-extra">
+      <section class="sample-run" aria-labelledby="sample-heading" data-reveal>
+        <div><h3 id="sample-heading">ลองสั่งตรวจรอบเช้า</h3><p id="sample-status" role="status" aria-atomic="true">สั่งตรวจเป้าหมายจำลองสามรายการแล้วดูผล</p></div>
+        <button id="sample-run" type="button" class="button primary" aria-controls="sample-progress sample-results">เริ่มตรวจตัวอย่าง <span aria-hidden="true">▸</span></button>
+        <progress id="sample-progress" aria-label="ความคืบหน้าการตรวจตัวอย่าง" value="0" max="3" hidden></progress>
+        <ul id="sample-results" hidden></ul>
+      </section>
+      <section class="video-panel" aria-labelledby="video-heading" data-reveal>
+        <div class="video-heading"><h3 id="video-heading">ชมวิธีใช้งาน</h3><span>52 วินาที</span></div>
+        <video class="demo-video" controls preload="none" poster="./media/dashboard.webp" aria-labelledby="video-heading">
+          <source src="./media/walkthrough.mp4" type="video/mp4">
+          <track default kind="captions" src="./media/walkthrough.vtt" srclang="th" label="ภาษาไทย">
+        </video>
+      </section>
+    </div>
+  </section>
+  <section class="download wrap" id="download" data-reveal>
     <div><p class="eyebrow"><span></span> Windows 10 และ 11 · x64</p><h2>เริ่มตรวจระบบของคุณ</h2><p>เพิ่มเป้าหมายของคุณเองเมื่อเปิดแอปครั้งแรก การตั้งค่าและประวัติการตรวจจะเก็บไว้ในเครื่อง</p></div>
     <div class="actions"><a id="release-link" class="button primary" href="./docs/quick-start.html">อ่านคู่มือติดตั้งบน Windows <span aria-hidden="true">↗</span></a><p id="release-status">ลิงก์ดาวน์โหลดจะแสดงเมื่อเผยแพร่รุ่นนี้</p></div>
   </section>
 </main>
+<dialog class="screen-dialog" id="screen-dialog" aria-labelledby="screen-dialog-title">
+  <div class="dialog-bar">
+    <h2 id="screen-dialog-title">ภาพหน้าจอ InfraHealth</h2>
+    <form method="dialog"><button class="button secondary" type="submit" autofocus>ปิด <span aria-hidden="true">×</span></button></form>
+  </div>
+  <img id="expanded-image" src="./media/dashboard.webp" alt="" width="1440" height="960">
+</dialog>
 <footer class="wrap"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">⌁</span>InfraHealth</a><a href="./docs/quick-start.html">คู่มือติดตั้ง</a></footer>
 </body>
 </html>

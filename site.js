@@ -4,22 +4,80 @@ const steps = {
   history: ["รายการตรวจย้อนหลังในหน้าประวัติ", "เปิดผลตรวจรอบก่อนเพื่อเทียบกับผลล่าสุด"],
 };
 
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const image = document.querySelector("#demo-image");
 const caption = document.querySelector("#demo-caption");
 const controls = [...document.querySelectorAll("[data-step]")];
-for (const control of controls) {
-  control.addEventListener("click", () => {
-    const step = control.dataset.step;
-    image.src = new URL(`./media/${step}.webp`, document.baseURI);
-    [image.alt, caption.textContent] = steps[step];
-    for (const sibling of controls) {
-      sibling.setAttribute("aria-pressed", String(sibling === control));
+let currentScreen = 0;
+
+function showScreen(index) {
+  if (index === currentScreen) return;
+  currentScreen = index;
+  const step = controls[index].dataset.step;
+  image.src = new URL(`./media/${step}.webp`, document.baseURI);
+  [image.alt, caption.textContent] = steps[step];
+  for (const button of controls) {
+    button.setAttribute("aria-pressed", String(button === controls[index]));
+  }
+}
+
+image.addEventListener("load", () => {
+  if (image.closest(".walkthrough").getBoundingClientRect().top >= window.innerHeight) return;
+  image.classList.add("preview-change");
+});
+image.addEventListener("animationend", () => image.classList.remove("preview-change"));
+
+for (const [index, button] of controls.entries()) {
+  button.addEventListener("click", () => showScreen(index));
+  button.addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    const direction = event.key === "ArrowRight" ? 1 : -1;
+    const next = (index + direction + controls.length) % controls.length;
+    showScreen(next);
+    controls[next].focus();
+  });
+}
+
+const dialog = document.querySelector("#screen-dialog");
+const expandedImage = document.querySelector("#expanded-image");
+document.querySelector("#expand-screen").addEventListener("click", () => {
+  expandedImage.src = image.src;
+  expandedImage.alt = image.alt;
+  dialog.showModal();
+});
+
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      delete target.dataset.pending;
+      target.dataset.shown = "";
+      observer.unobserve(target);
     }
   });
+  for (const region of document.querySelectorAll("[data-reveal]")) {
+    if (region.getBoundingClientRect().top < window.innerHeight) continue;
+    region.dataset.pending = "";
+    observer.observe(region);
+  }
+}
+
+if (!reducedMotion.matches && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  for (const region of document.querySelectorAll("[data-spotlight]")) {
+    region.addEventListener("pointermove", (event) => {
+      const bounds = region.getBoundingClientRect();
+      region.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
+      region.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+      region.dataset.lit = "";
+    });
+    region.addEventListener("pointerleave", () => { delete region.dataset.lit; });
+  }
 }
 
 const runButton = document.querySelector("#sample-run");
 const runStatus = document.querySelector("#sample-status");
+const runProgress = document.querySelector("#sample-progress");
 const runResults = document.querySelector("#sample-results");
 const sampleTargets = [
   { name: "หน่วยความจำ Linux", state: "ปกติ", detail: "พร้อมใช้งาน 40%" },
@@ -30,27 +88,39 @@ const sampleTargets = [
 runButton.addEventListener("click", async () => {
   runButton.disabled = true;
   runResults.replaceChildren();
-  runResults.hidden = true;
+  runResults.hidden = false;
+  runProgress.max = sampleTargets.length;
+  runProgress.value = 0;
+  runProgress.hidden = false;
   runStatus.textContent = "กำลังตรวจเป้าหมายจำลอง…";
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    await new Promise((resolve) => setTimeout(resolve, 550));
-  }
+
   for (const target of sampleTargets) {
+    if (!reducedMotion.matches) {
+      await new Promise((resolve) => setTimeout(resolve, 480));
+    }
     const row = document.createElement("li");
     const name = document.createElement("strong");
-    const detail = document.createElement("span");
+    const result = document.createElement("span");
+    const detail = document.createElement("small");
+    const dot = document.createElement("i");
+
     name.textContent = target.name;
-    detail.textContent = `${target.state} · ${target.detail}`;
-    if (target.warning) detail.className = "sample-warning";
-    row.append(name, detail);
+    dot.className = "signal-dot";
+    dot.setAttribute("aria-hidden", "true");
+    result.className = target.warning ? "result-status status-warning" : "result-status status-ok";
+    result.append(dot, target.state);
+    detail.textContent = target.detail;
+    row.append(name, result, detail);
     runResults.append(row);
+    runProgress.value += 1;
   }
-  runResults.hidden = false;
-  runStatus.textContent = "ตรวจตัวอย่างเสร็จแล้ว ปกติ 2 รายการ เฝ้าระวัง 1 รายการ";
+  const warnings = sampleTargets.filter((target) => target.warning).length;
+  runStatus.textContent = `ตรวจตัวอย่างเสร็จแล้ว ปกติ ${sampleTargets.length - warnings} รายการ เฝ้าระวัง ${warnings} รายการ`;
   runButton.disabled = false;
 });
 
 async function updateReleaseLink() {
+  if (window.location.protocol === "file:") return;
   try {
     const response = await fetch(new URL("./release.json", document.baseURI));
     if (response.ok) {
@@ -66,7 +136,7 @@ async function updateReleaseLink() {
       }
     }
   } catch {
-    // ยังเปิดคู่มือติดตั้งได้เมื่อเปิดเว็บจากไฟล์ในเครื่อง
+    // ใช้ลิงก์คู่มือติดตั้งในกรณีที่ยังเปิดข้อมูลรุ่นไม่ได้
   }
 }
 
