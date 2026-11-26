@@ -1,16 +1,19 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:05.000
-InfraHealth. A Windows console for your morning infrastructure checks.
+InfraHealth — แอปตรวจสุขภาพระบบรอบเช้าบน Windows
 
 00:00:05.000 --> 00:00:18.000
-Morning Run. See the latest results and where to focus first.
+ตรวจรอบเช้า — ดูผลตรวจล่าสุด
+และหาชุดตรวจที่ต้องติดตาม
 
 00:00:18.000 --> 00:00:32.000
-Systems. Review individual targets and drill into findings.
+ระบบ — ดูผลแยกตามเป้าหมาย
+และเปิดรายละเอียดที่พบ
 
 00:00:32.000 --> 00:00:45.000
-History. Revisit a previous run and review its results.
+ประวัติการตรวจ — เปิดผลตรวจรอบก่อน
+เพื่อเทียบกับผลล่าสุด
 
 00:00:45.000 --> 00:00:52.000
-Run it on your own systems. Install on Windows and configure your first target.
+เริ่มตรวจระบบของคุณ — ติดตั้งบน Windows แล้วเพิ่มเป้าหมายแรก

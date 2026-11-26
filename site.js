@@ -1,7 +1,7 @@
 const steps = {
-  dashboard: ["Morning Run dashboard", "See the latest run and identify checks that need attention."],
-  systems: ["Systems workspace showing simulated memory checks", "Open a system workspace to review targets and their results."],
-  history: ["Previous infrastructure health runs in History", "Review a previous run and compare its results with the current run."],
+  dashboard: ["หน้าภาพรวมการตรวจรอบเช้า", "ดูผลตรวจรอบล่าสุดและหาชุดตรวจที่ต้องติดตาม"],
+  systems: ["หน้าระบบพร้อมผลตรวจหน่วยความจำจำลอง", "เปิดหน้าระบบเพื่อดูเป้าหมายและผลตรวจของแต่ละรายการ"],
+  history: ["รายการตรวจย้อนหลังในหน้าประวัติ", "เปิดผลตรวจรอบก่อนเพื่อเทียบกับผลล่าสุด"],
 };
 
 const image = document.querySelector("#demo-image");
@@ -22,16 +22,16 @@ const runButton = document.querySelector("#sample-run");
 const runStatus = document.querySelector("#sample-status");
 const runResults = document.querySelector("#sample-results");
 const sampleTargets = [
-  { name: "Linux memory", state: "Healthy", detail: "40% available" },
-  { name: "Windows memory", state: "Warning", detail: "82% used · warning above 80%" },
-  { name: "HTTP status", state: "Healthy", detail: "HTTP 200" },
+  { name: "หน่วยความจำ Linux", state: "ปกติ", detail: "พร้อมใช้งาน 40%" },
+  { name: "หน่วยความจำ Windows", state: "เฝ้าระวัง", warning: true, detail: "ใช้งาน 82% · เกินเกณฑ์เฝ้าระวัง 80%" },
+  { name: "สถานะ HTTP", state: "ปกติ", detail: "HTTP 200" },
 ];
 
 runButton.addEventListener("click", async () => {
   runButton.disabled = true;
   runResults.replaceChildren();
   runResults.hidden = true;
-  runStatus.textContent = "Running simulated checks…";
+  runStatus.textContent = "กำลังตรวจเป้าหมายจำลอง…";
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     await new Promise((resolve) => setTimeout(resolve, 550));
   }
@@ -41,12 +41,12 @@ runButton.addEventListener("click", async () => {
     const detail = document.createElement("span");
     name.textContent = target.name;
     detail.textContent = `${target.state} · ${target.detail}`;
-    if (target.state === "Warning") detail.className = "sample-warning";
+    if (target.warning) detail.className = "sample-warning";
     row.append(name, detail);
     runResults.append(row);
   }
   runResults.hidden = false;
-  runStatus.textContent = "Sample run complete. Two healthy checks and one warning.";
+  runStatus.textContent = "ตรวจตัวอย่างเสร็จแล้ว ปกติ 2 รายการ เฝ้าระวัง 1 รายการ";
   runButton.disabled = false;
 });
 
@@ -60,13 +60,13 @@ async function updateReleaseLink() {
         if (url.protocol === "https:" && url.hostname === "github.com" && url.pathname.includes("/releases/download/")) {
           const link = document.querySelector("#release-link");
           link.href = url.href;
-          link.textContent = "Download Windows installer ↓";
-          document.querySelector("#release-status").textContent = `Version ${release.version} · Windows x64`;
+          link.textContent = "ดาวน์โหลดตัวติดตั้ง Windows ↓";
+          document.querySelector("#release-status").textContent = `รุ่น ${release.version} · Windows x64`;
         }
       }
     }
   } catch {
-    // The installation guide is also usable when the site is opened from disk.
+    // ยังเปิดคู่มือติดตั้งได้เมื่อเปิดเว็บจากไฟล์ในเครื่อง
   }
 }
 

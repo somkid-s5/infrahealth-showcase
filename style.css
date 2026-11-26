@@ -7,7 +7,7 @@
   --muted:#a8b6b6;
   --green:#cbf86e;
   --mint:#a7e0cb;
-  font-family:"Segoe UI",system-ui,sans-serif;
+  font-family:"Leelawadee UI", "Noto Sans Thai", Tahoma, "Segoe UI", system-ui, sans-serif;
   scroll-behavior:smooth
 }
 
@@ -141,8 +141,10 @@ img,video{
   gap:8px;
   align-items:center;
   color:var(--mint);
-  font:650 .72rem/1.4 ui-monospace,monospace;
-  letter-spacing:.13em;
+  font-size: .82rem;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: .02em;
   text-transform:uppercase
 }
 
@@ -159,9 +161,9 @@ h1,h2,h3,p{
 }
 
 h1{
-  font-size:clamp(3.2rem,8vw,7.3rem);
-  line-height:.94;
-  letter-spacing:-.083em;
+  font-size: clamp(2.7rem, 7vw, 5.75rem);
+  line-height: 1.18;
+  letter-spacing: -.025em;
   margin:14px auto 24px;
   font-weight:760
 }
@@ -250,8 +252,8 @@ h1 em{
 
 .section-title h2,.download h2{
   font-size:clamp(2rem,5vw,3.8rem);
-  line-height:.99;
-  letter-spacing:-.057em;
+  line-height: 1.18;
+  letter-spacing: -.025em;
   margin-bottom:0
 }
 

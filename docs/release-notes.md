@@ -1,13 +1,13 @@
-# InfraHealth Public Edition 1.0.0
+# บันทึกการเปลี่ยนแปลง InfraHealth รุ่นสาธารณะ 1.0.0
 
-A Windows desktop console for on-demand, read-only infrastructure health checks.
+แอป Windows สำหรับสั่งตรวจสุขภาพระบบแบบอ่านอย่างเดียว
 
-- Create your own Windows or Linux memory, Active Directory, Oracle Database, and hardware targets.
-- Add WebLogic, SSH host and filesystem, SFTP file arrival, or HTTP API health targets independently.
-- Start a target check or a Morning Run. Review local history, triage findings, and export reports.
+- เพิ่มเป้าหมายของคุณเองสำหรับหน่วยความจำ Windows หรือ Linux, Active Directory, Oracle Database และฮาร์ดแวร์
+- ตั้งค่า WebLogic เครื่องและระบบไฟล์ผ่าน SSH การรับไฟล์ผ่าน SFTP และการตอบสนองของ HTTP API เป็นเป้าหมายแยกกัน
+- สั่งตรวจทีละเป้าหมายหรือสั่งตรวจรอบเช้าเพื่อดูผลรวม เปิดดูประวัติ ไล่ตรวจประเด็น และส่งออกรายงานได้
 
-## Windows package
+## ตัวติดตั้ง Windows
 
-Install on Windows 10 or 11 x64. Use the SHA-256 file published alongside the installer to verify the download. Follow the [setup guide](quick-start.html) to add your first target.
+รองรับ Windows 10 และ 11 แบบ x64 ตรวจสอบไฟล์ที่ดาวน์โหลดด้วยค่า SHA-256 ที่เผยแพร่คู่กับตัวติดตั้ง แล้วทำตาม [คู่มือติดตั้ง](quick-start.html) เพื่อเพิ่มเป้าหมายแรก
 
-The browser tour and screenshots use simulated results.
+ตัวอย่างบนเว็บและภาพหน้าจอใช้ข้อมูลสมมติ

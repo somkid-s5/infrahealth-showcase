@@ -1,47 +1,47 @@
 <p align="center">
-  <img src="media/social-preview.png" alt="InfraHealth Public Edition · a Windows console for infrastructure health checks" width="100%">
+  <img src="media/social-preview.png" alt="InfraHealth รุ่นสาธารณะ แอปตรวจสุขภาพระบบสำหรับ Windows" width="100%">
 </p>
 
-# InfraHealth Public Edition
+# InfraHealth รุ่นสาธารณะ
 
-Run on-demand, read-only infrastructure checks from one Windows console. Add your own targets, launch a **Morning Run**, then review findings and export the results.
+สั่งตรวจสุขภาพระบบแบบอ่านอย่างเดียวจากแอปเดียวบน Windows เพิ่มเป้าหมายของคุณเอง สั่ง **ตรวจรอบเช้า** แล้วเปิดดูประเด็นที่ต้องติดตามหรือส่งออกรายงาน
 
-**Windows 10 and 11 · x64 · Local run history**
+**Windows 10 และ 11 · x64 · เก็บประวัติการตรวจในเครื่อง**
 
-| Explore | Get started |
+| สำรวจแอป | เริ่มใช้งาน |
 | --- | --- |
-| [Product showcase](index.html) | [Windows setup guide](docs/quick-start.html) |
-| [Watch the 52-second walkthrough](media/walkthrough.mp4) | [Supported checks](#checks) |
+| [เว็บแนะนำและทดลองใช้งาน](index.html) | [คู่มือติดตั้งบน Windows](docs/quick-start.html) |
+| [ดูวิดีโอสาธิต 52 วินาที](media/walkthrough.mp4) | [ชุดตรวจที่รองรับ](#ชุดตรวจที่รองรับ) |
 
-The Windows installer will be linked from the showcase download section when the release is published.
+ลิงก์ดาวน์โหลดตัวติดตั้งจะแสดงบนเว็บเมื่อเผยแพร่รุ่นนี้
 
-## Checks
+## ชุดตรวจที่รองรับ
 
-| Check | What you can review |
+| ชุดตรวจ | สิ่งที่ตรวจได้ |
 | --- | --- |
-| Server Memory | Windows and Linux memory pressure and available memory |
-| Active Directory | Domain controller availability and replication health |
-| Oracle Database | Listener, database, tablespaces and optional host filesystem usage |
-| Hardware | Management-controller health and visible component evidence |
-| Service Checks | WebLogic runtime, SSH host and filesystem, SFTP file arrival, and HTTP API health, each as its own target |
+| หน่วยความจำเซิร์ฟเวอร์ | การใช้งานและหน่วยความจำที่พร้อมใช้บน Windows และ Linux |
+| Active Directory | การเข้าถึงตัวควบคุมโดเมนและสถานะการจำลองข้อมูล |
+| Oracle Database | Listener ฐานข้อมูล พื้นที่จัดเก็บ และการใช้งานระบบไฟล์ของเครื่องเมื่อเปิดใช้ |
+| ฮาร์ดแวร์ | สถานะตัวควบคุมและรายละเอียดชิ้นส่วนที่ชุดตรวจเข้าถึงได้ |
+| การตรวจบริการ | WebLogic เครื่องและระบบไฟล์ผ่าน SSH การรับไฟล์ผ่าน SFTP และการตอบสนองของ HTTP API โดยตั้งเป็นเป้าหมายแยกกันได้ |
 
-## Preview
+## ตัวอย่างหน้าจอ
 
-| Morning Run | Systems | History |
+| ภาพรวมการตรวจรอบเช้า | ระบบ | ประวัติการตรวจ |
 | --- | --- | --- |
-| [![Morning Run dashboard](media/dashboard.webp)](media/dashboard-clip.mp4) | [![Systems workspace](media/systems.webp)](media/systems-clip.mp4) | [![Run history](media/history.webp)](media/history-clip.mp4) |
+| [![ภาพรวมการตรวจรอบเช้า](media/dashboard.webp)](media/dashboard-clip.mp4) | [![หน้าจอแสดงผลแยกตามระบบ](media/systems.webp)](media/systems-clip.mp4) | [![ประวัติการตรวจ](media/history.webp)](media/history-clip.mp4) |
 
-The screenshots, clips, and browser walkthrough use simulated targets. The showcase also lets you run three sample checks and review their results. The downloadable app opens with an empty configuration.
+ภาพหน้าจอและวิดีโอใช้ข้อมูลสมมติ บนเว็บคุณกดตรวจตัวอย่างสามรายการและดูผลได้ ส่วนแอปที่ดาวน์โหลดจะเริ่มด้วยการตั้งค่าเปล่า
 
-## First run
+## เริ่มตรวจครั้งแรก
 
-1. Install InfraHealth Public Edition and open **Configuration**.
-2. Add a target and a read-only credential profile if the checker needs one.
-3. Test the connection. Confirm the host fingerprint for SSH or SFTP targets.
-4. Run the target to see its results, or open the dashboard and start a **Morning Run** for all enabled targets.
+1. ติดตั้ง InfraHealth Public Edition แล้วเปิดเมนู **ตั้งค่า**
+2. เพิ่มเป้าหมายและสร้างโปรไฟล์ Credential แบบอ่านอย่างเดียวสำหรับชุดตรวจที่ต้องยืนยันตัวตน
+3. ทดสอบการเชื่อมต่อ สำหรับ SSH หรือ SFTP ให้เทียบและยืนยันลายนิ้วมือของกุญแจโฮสต์ก่อน
+4. สั่งตรวจเป้าหมายเพื่อดูผล หรือเปิดหน้าภาพรวมแล้วสั่ง **ตรวจรอบเช้า** เพื่อรันทุกเป้าหมายที่เปิดใช้งาน
 
-## Maintain this showcase
+## ดูแลเว็บและสื่อสาธิต
 
-Serve the repo with a local static server, for example `python -m http.server 8080` from its root. The site uses relative paths for project hosting. Update `release.json` with the GitHub Releases installer URL when it is available.
+เปิดเว็บในเครื่องโดยรัน `python -m http.server 8080` จากโฟลเดอร์หลักของ repo เว็บใช้เส้นทางแบบสัมพัทธ์เพื่อรองรับการเผยแพร่ในโฟลเดอร์ย่อย เมื่อเผยแพร่ตัวติดตั้งแล้ว ให้เพิ่ม URL ของไฟล์จาก GitHub Releases ใน `release.json`
 
-The media renderer uses Python, Pillow, and imageio-ffmpeg. Run `python scripts/render-media.py` to rebuild the social card, tour, captions, and clips from the simulated screenshots.
+ใช้ Python, Pillow และ imageio-ffmpeg แล้วรัน `python scripts/render-media.py` เพื่อสร้างภาพสำหรับแชร์ วิดีโอ คำบรรยาย และคลิปสั้นจากภาพหน้าจอที่ใช้ข้อมูลสมมติ

@@ -1,12 +1,37 @@
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Windows setup · InfraHealth</title><link rel="stylesheet" href="../style.css"></head>
-<body><header class="top"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">⌁</span>InfraHealth</a><a class="nav-download" href="../#download">Download</a></header>
-<main class="doc wrap"><h1>Windows setup</h1>
-<p>Use an x64 installation of Windows 10 or 11 and the Microsoft Edge WebView2 Runtime.</p>
-<h2>Run your first check</h2>
-<ol><li>Download and run the setup package from the <a href="../#download">download section</a>.</li><li>Launch InfraHealth Public Edition and open Configuration.</li><li>Create a Credential Profile if the checker needs authentication. Use an account with the read permissions required by the target.</li><li>Add a target and enter your endpoint. Select the checker and enter any required settings.</li><li>For SSH or SFTP, verify the displayed host key fingerprint against a trusted source before accepting it.</li><li>Test the connection, run the target, and review the result. Use Morning Run to check all enabled targets together.</li></ol>
-<h2>Service check targets</h2><ul><li><strong>WebLogic Runtime</strong> needs a management endpoint, runtime name, and credential profile.</li><li><strong>Host / Filesystem</strong> needs an SSH endpoint and credential profile. Filesystem paths and thresholds can be configured.</li><li><strong>SFTP File Arrival</strong> needs an SFTP endpoint and remote folder. It accepts a filename glob and maximum age. The default is 24 hours.</li><li><strong>HTTP API Health</strong> uses a read-only GET. It expects a 2xx response by default or an exact status you choose.</li></ul>
-<h2>Local data</h2><p>The desktop app stores configuration and run history locally. Deleted installations can leave this data on disk. Browser demo images use simulated targets.</p>
-</main></body></html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คู่มือติดตั้งบน Windows · InfraHealth</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="หน้าแรก InfraHealth"><span class="brand-mark" aria-hidden="true">⌁</span>InfraHealth</a>
+  <a class="nav-download" href="../#download">ดาวน์โหลด</a>
+</header>
+<main class="doc wrap">
+  <h1>คู่มือติดตั้งบน Windows</h1>
+  <p>รองรับ Windows 10 และ 11 แบบ x64 และต้องใช้ Microsoft Edge WebView2 Runtime</p>
+  <h2>เริ่มตรวจครั้งแรก</h2>
+  <ol>
+    <li>ดาวน์โหลดไฟล์จาก <a href="../#download">ส่วนดาวน์โหลด</a> แล้วเปิดตัวติดตั้ง</li>
+    <li>เปิด InfraHealth Public Edition แล้วไปที่เมนู <strong>ตั้งค่า</strong></li>
+    <li>ถ้าชุดตรวจต้องยืนยันตัวตน ให้สร้างโปรไฟล์ Credential โดยใช้บัญชีที่มีสิทธิ์อ่านตามที่ระบบปลายทางต้องการ</li>
+    <li>เพิ่มเป้าหมาย ระบุปลายทาง เลือกชุดตรวจ และกรอกค่าที่จำเป็น</li>
+    <li>สำหรับ SSH หรือ SFTP ให้เทียบลายนิ้วมือของกุญแจโฮสต์ที่แสดงกับแหล่งที่เชื่อถือได้ก่อนยืนยัน</li>
+    <li>ทดสอบการเชื่อมต่อแล้วสั่งตรวจเป้าหมายเพื่อดูผล หรือสั่งตรวจรอบเช้าเพื่อรวบรวมผลจากทุกเป้าหมายที่เปิดใช้งาน</li>
+  </ol>
+  <h2>ตั้งค่าเป้าหมายสำหรับชุดตรวจบริการ</h2>
+  <ul>
+    <li><strong>WebLogic Runtime</strong> ต้องระบุปลายทางจัดการ ชื่อ Runtime และโปรไฟล์ Credential</li>
+    <li><strong>เครื่องและระบบไฟล์ผ่าน SSH</strong> ต้องระบุปลายทาง SSH และโปรไฟล์ Credential โดยกำหนดเส้นทางระบบไฟล์และเกณฑ์แจ้งเตือนได้</li>
+    <li><strong>การรับไฟล์ผ่าน SFTP</strong> ต้องระบุปลายทาง SFTP และโฟลเดอร์บนเครื่องปลายทาง ระบุรูปแบบชื่อไฟล์ เช่น <code>*.csv</code> และกำหนดอายุไฟล์สูงสุดได้ ค่าเริ่มต้นคือ 24 ชั่วโมง</li>
+    <li><strong>การตอบสนองของ HTTP API</strong> ใช้คำขอ GET แบบอ่านอย่างเดียว และใช้รหัส 2xx เป็นเกณฑ์ผ่านเริ่มต้น หรือระบุรหัสที่ต้องการได้</li>
+  </ul>
+  <h2>ข้อมูลบนเครื่อง</h2>
+  <p>แอปเก็บการตั้งค่าและประวัติการตรวจไว้ในเครื่อง ข้อมูลอาจยังอยู่หลังถอนการติดตั้ง ส่วนภาพและผลตรวจตัวอย่างบนเว็บใช้ข้อมูลสมมติ</p>
+</main>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Render the showcase movie and social card from captured mock UI using FFmpeg."""
+"""สร้างวิดีโอและภาพสำหรับแชร์จากหน้าจอสาธิตด้วย FFmpeg"""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import subprocess
@@ -8,21 +8,23 @@ from PIL import Image, ImageDraw, ImageFont
 
 MEDIA = Path(__file__).resolve().parents[1] / "media"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
-FONT_DIR = Path.home().anchor + "Windows/Fonts/"
+FONT_DIR = Path(Path.home().anchor) / "Windows" / "Fonts"
 SCENES = [
-    (5, "InfraHealth", "A Windows console for your morning infrastructure checks.", None),
-    (13, "Morning Run", "See the latest results and where to focus first.", "dashboard"),
-    (14, "Systems", "Review individual targets and drill into findings.", "systems"),
-    (13, "History", "Revisit a previous run and review its results.", "history"),
-    (7, "Run it on your own systems", "Install on Windows and configure your first target.", None),
+    (5, "InfraHealth", "แอปตรวจสุขภาพระบบรอบเช้าบน Windows", None),
+    (13, "ตรวจรอบเช้า", "ดูผลตรวจล่าสุด\nและหาชุดตรวจที่ต้องติดตาม", "dashboard"),
+    (14, "ระบบ", "ดูผลแยกตามเป้าหมาย\nและเปิดรายละเอียดที่พบ", "systems"),
+    (13, "ประวัติการตรวจ", "เปิดผลตรวจรอบก่อน\nเพื่อเทียบกับผลล่าสุด", "history"),
+    (7, "เริ่มตรวจระบบของคุณ", "ติดตั้งบน Windows แล้วเพิ่มเป้าหมายแรก", None),
 ]
 
 
 def font(size, bold=False):
+    windows = FONT_DIR / ("LeelaUIb.ttf" if bold else "LeelawUI.ttf")
+    noto = "NotoSansThai-Bold.ttf" if bold else "NotoSansThai-Regular.ttf"
     try:
-        return ImageFont.truetype(FONT_DIR + ("segoeuib.ttf" if bold else "segoeui.ttf"), size)
+        return ImageFont.truetype(str(windows), size)
     except OSError:
-        return ImageFont.truetype("DejaVuSans.ttf", size)
+        return ImageFont.truetype(noto, size)
 
 
 def canvas(width, height):
@@ -46,24 +48,13 @@ def place_ui(image, name, box):
 def draw_slide(title, description, screenshot, destination):
     image = canvas(1920, 1080)
     draw = ImageDraw.Draw(image)
-    draw.text((80, 70), "INFRAHEALTH   /   PUBLIC EDITION", font=font(23, True), fill="#b0d5c1")
+    draw.text((80, 70), "INFRAHEALTH   /   รุ่นสาธารณะ", font=font(23, True), fill="#b0d5c1")
     draw.line((80, 120, 1840, 120), fill="#628170", width=1)
     if screenshot:
         place_ui(image, screenshot, (618, 148, 1230, 824))
         draw.text((80, 370), title, font=font(53, True), fill="#cbf86e")
-        words = description.split()
-        line = ""
-        y = 455
-        for word in words:
-            candidate = f"{line} {word}".strip()
-            if draw.textlength(candidate, font=font(33)) > 455:
-                draw.text((80, y), line, font=font(33), fill="#eef5ed")
-                y += 44
-                line = word
-            else:
-                line = candidate
-        draw.text((80, y), line, font=font(33), fill="#eef5ed")
-        draw.text((80, 985), "SIMULATED DATA", font=font(20, True), fill="#b0d5c1")
+        draw.multiline_text((80, 460), description, font=font(36), fill="#eef5ed", spacing=7)
+        draw.text((80, 985), "ข้อมูลสมมติ", font=font(20, True), fill="#b0d5c1")
     else:
         draw.text((960, 445), title, font=font(100, True), fill="#cbf86e", anchor="mm")
         draw.text((960, 590), description, font=font(38), fill="#eef5ed", anchor="mm")
@@ -87,6 +78,16 @@ def encode_slide(still, seconds, destination):
     ], check=True)
 
 
+def render_social():
+    social = canvas(1280, 640)
+    place_ui(social, "dashboard", (480, 55, 740, 530))
+    draw = ImageDraw.Draw(social)
+    draw.text((54, 154), "INFRAHEALTH", font=font(25, True), fill="#a7e0cb")
+    draw.text((52, 221), "เริ่มเช้าด้วย\nภาพรวมสุขภาพระบบ", font=font(43, True), fill="#cbf86e", spacing=-3)
+    draw.text((54, 454), "รุ่นสาธารณะสำหรับ Windows", font=font(24), fill="#eef5ed")
+    social.save(MEDIA / "social-preview.png", optimize=True)
+
+
 def main():
     for seconds, title, description, screenshot in SCENES:
         if screenshot:
@@ -95,13 +96,7 @@ def main():
                 with Image.open(png) as image:
                     image.save(MEDIA / f"{screenshot}.webp", quality=92)
 
-    social = canvas(1280, 640)
-    place_ui(social, "dashboard", (480, 55, 740, 530))
-    draw = ImageDraw.Draw(social)
-    draw.text((54, 154), "INFRAHEALTH", font=font(25, True), fill="#a7e0cb")
-    draw.text((52, 221), "Start with a\nclear picture.", font=font(55, True), fill="#cbf86e", spacing=-3)
-    draw.text((54, 454), "Public Edition for Windows", font=font(24), fill="#eef5ed")
-    social.save(MEDIA / "social-preview.png", optimize=True)
+    render_social()
 
     with TemporaryDirectory() as temporary:
         folder = Path(temporary)
@@ -116,13 +111,13 @@ def main():
             if screenshot:
                 encode_slide(still, 8, MEDIA / f"{screenshot}-clip.mp4")
             parts.append(f"file '{part.as_posix()}'")
-            captions.extend((f"{timestamp(elapsed)} --> {timestamp(elapsed + seconds)}", f"{title}. {description}", ""))
+            captions.extend((f"{timestamp(elapsed)} --> {timestamp(elapsed + seconds)}", f"{title} — {description}", ""))
             elapsed += seconds
         manifest = folder / "concat.txt"
         manifest.write_text("\n".join(parts), encoding="utf-8")
         subprocess.run([FFMPEG, "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(manifest),
                         "-c", "copy", "-movflags", "+faststart", str(MEDIA / "walkthrough.mp4")], check=True)
-        (MEDIA / "walkthrough.vtt").write_text("\n".join(captions), encoding="utf-8")
+        (MEDIA / "walkthrough.vtt").write_text("\n".join(captions), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
