@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows setup · InfraHealth</title><link rel="stylesheet" href="../style.css"></head>
+<body><header class="top"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">⌁</span>InfraHealth</a><a class="nav-download" href="../#download">Download</a></header>
+<main class="doc wrap"><h1>Windows setup</h1>
+<p>Use an x64 installation of Windows 10 or 11 and the Microsoft Edge WebView2 Runtime.</p>
+<h2>Run your first check</h2>
+<ol><li>Download and run the setup package from the <a href="../#download">download section</a>.</li><li>Launch InfraHealth Public Edition and open Configuration.</li><li>Create a Credential Profile if the checker needs authentication. Use an account with the read permissions required by the target.</li><li>Add a target and enter your endpoint. Select the checker and enter any required settings.</li><li>For SSH or SFTP, verify the displayed host key fingerprint against a trusted source before accepting it.</li><li>Test the connection, run the target, and review the result. Use Morning Run to check all enabled targets together.</li></ol>
+<h2>Service check targets</h2><ul><li><strong>WebLogic Runtime</strong> needs a management endpoint, runtime name, and credential profile.</li><li><strong>Host / Filesystem</strong> needs an SSH endpoint and credential profile. Filesystem paths and thresholds can be configured.</li><li><strong>SFTP File Arrival</strong> needs an SFTP endpoint and remote folder. It accepts a filename glob and maximum age. The default is 24 hours.</li><li><strong>HTTP API Health</strong> uses a read-only GET. It expects a 2xx response by default or an exact status you choose.</li></ul>
+<h2>Local data</h2><p>The desktop app stores configuration and run history locally. Deleted installations can leave this data on disk. Browser demo images use simulated targets.</p>
+</main></body></html>

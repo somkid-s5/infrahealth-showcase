@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="InfraHealth is a Windows desktop console for on-demand, read-only infrastructure checks.">
+<meta property="og:title" content="InfraHealth Public Edition">
+<meta property="og:description" content="Run your morning infrastructure checks from one Windows console.">
+<meta property="og:image" content="./media/social-preview.png">
+<title>InfraHealth · Public Edition</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="InfraHealth home"><span class="brand-mark" aria-hidden="true">⌁</span>InfraHealth</a>
+  <nav aria-label="Main"><a href="#checks">Checks</a><a href="#demo">Demo</a><a href="./docs/quick-start.html">Docs</a></nav>
+  <a class="nav-download" href="#download">Download <span aria-hidden="true">↘</span></a>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <p class="eyebrow"><span></span> Infrastructure health for Windows</p>
+    <h1>Start the day with<br><em>a clear picture.</em></h1>
+    <p class="intro">Run on-demand, read-only checks across your servers, directories, databases, hardware, and services from one desktop console.</p>
+    <div class="actions"><a class="button primary" href="#download">Download for Windows <span aria-hidden="true">↓</span></a><a class="button secondary" href="#demo">Explore the demo <span aria-hidden="true">↗</span></a></div>
+    <div class="product-frame"><img src="./media/dashboard.webp" alt="InfraHealth Morning Run dashboard with simulated health results" width="1440" height="960"></div>
+    <p class="caption">Morning Run dashboard with simulated targets</p>
+  </section>
+  <section class="checks wrap" id="checks">
+    <div class="section-title"><h2>One console for your morning checks.</h2><p>Set up the endpoints you manage, assign read-only credentials where needed, and run the checks you enable.</p></div>
+    <div class="cards">
+      <article><span class="glyph" aria-hidden="true">▤</span><h3>Server Memory</h3><p>Review memory pressure on Windows and Linux servers.</p></article>
+      <article><span class="glyph" aria-hidden="true">⌘</span><h3>Active Directory</h3><p>Check domain controller availability and replication health.</p></article>
+      <article><span class="glyph" aria-hidden="true">◉</span><h3>Oracle Database</h3><p>Review listener, database, and tablespace health.</p></article>
+      <article><span class="glyph" aria-hidden="true">▦</span><h3>Hardware</h3><p>Review management-controller health and component evidence.</p></article>
+      <article><span class="glyph" aria-hidden="true">↯</span><h3>Service Checks</h3><p>Set up WebLogic, SSH host and filesystem, SFTP file arrival, and HTTP checks as separate targets.</p></article>
+      <article><span class="glyph" aria-hidden="true">◷</span><h3>Run History</h3><p>Revisit past runs, inspect findings, and export reports.</p></article>
+    </div>
+  </section>
+  <section class="demo wrap" id="demo">
+    <div class="section-title"><h2>See a morning run in action.</h2><p>Follow three console views using simulated data.</p></div>
+    <div class="walkthrough">
+      <div class="steps" aria-label="Demo views">
+        <button type="button" aria-pressed="true" data-step="dashboard">Morning Run</button>
+        <button type="button" aria-pressed="false" data-step="systems">Systems</button>
+        <button type="button" aria-pressed="false" data-step="history">History</button>
+      </div>
+      <figure><img id="demo-image" src="./media/dashboard.webp" width="1440" height="960" alt="Morning Run dashboard"><figcaption id="demo-caption" aria-live="polite">See the latest run and identify checks that need attention.</figcaption></figure>
+    </div>
+    <video class="demo-video" controls preload="none" poster="./media/dashboard.webp" aria-label="InfraHealth desktop product walkthrough">
+      <source src="./media/walkthrough.mp4" type="video/mp4">
+      <track default kind="captions" src="./media/walkthrough.vtt" srclang="en" label="English">
+    </video>
+  </section>
+  <section class="download wrap" id="download">
+    <div><p class="eyebrow"><span></span> Windows 10 and 11 · x64</p><h2>Run it on your own systems.</h2><p>The desktop app opens with an empty configuration. Your targets and run history stay on your machine.</p></div>
+    <div class="actions"><a id="release-link" class="button primary" href="./docs/quick-start.html">Read the Windows setup guide <span aria-hidden="true">↗</span></a><p id="release-status">Release details will appear here when published.</p></div>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">⌁</span>InfraHealth</a><a href="./docs/quick-start.html">Setup guide</a></footer>
+</body>
+</html>
