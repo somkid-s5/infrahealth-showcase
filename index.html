@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="InfraHealth แอป Windows สำหรับตรวจสุขภาพระบบตามสั่งแบบอ่านอย่างเดียว">
-<meta property="og:title" content="InfraHealth Public Preview">
+<meta property="og:title" content="InfraHealth รุ่นสาธารณะ">
 <meta property="og:description" content="ตรวจสุขภาพระบบทุกเช้าจากแอปเดียวบน Windows">
 <meta property="og:image" content="./media/social-preview.png">
-<title>InfraHealth · Public Preview</title>
+<title>InfraHealth · รุ่นสาธารณะ</title>
 <link rel="stylesheet" href="./style.css">
 <script defer src="./site.js"></script>
 </head>
@@ -21,9 +21,9 @@
 <main id="main">
   <section class="hero wrap">
     <div class="hero-atmosphere" aria-hidden="true"></div>
-    <p class="eyebrow"><span></span> Public Preview สำหรับ Windows</p>
+    <p class="eyebrow"><span></span> ตรวจสุขภาพระบบบน Windows</p>
     <h1><span>เริ่มเช้าด้วย</span><em>ภาพรวมสุขภาพระบบ</em></h1>
-    <p class="intro">ตรวจเครื่อง Windows ที่ใช้อยู่ได้ทันที หรือเพิ่มเว็บไซต์ พอร์ต TCP และเซิร์ฟเวอร์ที่คุณดูแล</p>
+    <p class="intro">สั่งตรวจเซิร์ฟเวอร์ ระบบไดเรกทอรี ฐานข้อมูล ฮาร์ดแวร์ และบริการแบบอ่านอย่างเดียวได้จากแอปเดียว</p>
     <div class="actions"><a class="button primary" href="#download">ดาวน์โหลดสำหรับ Windows <span aria-hidden="true">↓</span></a><a class="button secondary" href="#demo">ทดลองใช้งาน <span aria-hidden="true">↗</span></a></div>
     <div class="hero-preview">
       <figure class="product-frame" data-spotlight>
@@ -35,35 +35,36 @@
           <img src="./media/dashboard.webp" alt="หน้าภาพรวมการตรวจรอบเช้าของ InfraHealth พร้อมผลตรวจจำลอง" width="1440" height="960" fetchpriority="high">
         </div>
         <figcaption class="preview-summary">
-          <span class="preview-label">สุขภาพระบบ · 3 เป้าหมาย</span>
+          <span class="preview-label">สุขภาพระบบ · 10 เป้าหมาย</span>
           <ul class="preview-statuses">
-            <li class="status-ok"><span class="signal-dot" aria-hidden="true"></span> 2 ปกติ</li>
-            <li class="status-warning"><span class="signal-dot" aria-hidden="true"></span> 1 เฝ้าระวัง</li>
+            <li class="status-ok"><span class="signal-dot" aria-hidden="true"></span> 5 ปกติ</li>
+            <li class="status-warning"><span class="signal-dot" aria-hidden="true"></span> 4 เฝ้าระวัง</li>
+            <li class="status-critical"><span class="signal-dot" aria-hidden="true"></span> 1 วิกฤต</li>
           </ul>
         </figcaption>
       </figure>
     </div>
   </section>
   <section class="checks wrap" id="checks">
-    <div class="section-title" data-reveal><h2>ตรวจเครื่องและบริการจากคอนโซลเดียว</h2><p>ตรวจเครื่องตัวเองได้ในคลิกเดียว ตัวช่วยเพิ่มเป้าหมายจะแนะนำการตั้งค่าสำหรับชุดตรวจที่เลือก</p></div>
+    <div class="section-title" data-reveal><h2>รวมชุดตรวจรอบเช้าไว้ในแอปเดียว</h2><p>เพิ่มระบบที่คุณดูแล กำหนดบัญชีแบบอ่านอย่างเดียวให้กับเป้าหมายที่ต้องใช้ แล้วสั่งตรวจชุดที่เปิดใช้งานได้ทุกเมื่อ</p></div>
     <div class="cards">
-      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">▤</span><h3>ตรวจเครื่องนี้</h3><p>ดู RAM พื้นที่ไดรฟ์ภายใน และเวลาที่เปิดเครื่องได้โดยไม่ต้องกรอกปลายทางหรือบัญชี</p></article>
-      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">⌘</span><h3>HTTP / HTTPS</h3><p>ตรวจรหัสตอบกลับของ URL พร้อมตรวจใบรับรองสำหรับ HTTPS</p></article>
-      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">◉</span><h3>การเชื่อมต่อ TCP</h3><p>ตรวจว่าพอร์ตที่ระบุเชื่อมต่อได้หรือไม่ พร้อมแยกผลปฏิเสธและหมดเวลา</p></article>
-      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">▦</span><h3>หน่วยความจำเซิร์ฟเวอร์</h3><p>ตรวจหน่วยความจำ Windows ผ่าน CIM และ Linux ผ่าน SSH</p></article>
-      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">↯</span><h3>ทดลองในแอป</h3><p>รันตรวจตัวอย่าง เจาะผล และดูประวัติด้วยข้อมูลสมมติที่แยกจากการตั้งค่าจริง</p></article>
+      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">▤</span><h3>หน่วยความจำเซิร์ฟเวอร์</h3><p>ดูปริมาณการใช้และหน่วยความจำที่ยังพร้อมใช้บนเซิร์ฟเวอร์ Windows และ Linux</p></article>
+      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">⌘</span><h3>Active Directory</h3><p>ตรวจการเข้าถึงตัวควบคุมโดเมนและสถานะการจำลองข้อมูล</p></article>
+      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">◉</span><h3>Oracle Database</h3><p>ตรวจสถานะ Listener ฐานข้อมูล และพื้นที่จัดเก็บของ Oracle</p></article>
+      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">▦</span><h3>ฮาร์ดแวร์</h3><p>ตรวจสถานะตัวควบคุมและดูรายละเอียดความผิดปกติของชิ้นส่วน</p></article>
+      <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">↯</span><h3>การตรวจบริการ</h3><p>ตั้งเป้าหมายแยกสำหรับเครื่องและระบบไฟล์ผ่าน SSH การรับไฟล์ผ่าน SFTP และการตอบสนองของ HTTP</p></article>
       <article data-reveal data-spotlight><span class="glyph" aria-hidden="true">◷</span><h3>ประวัติการตรวจ</h3><p>เปิดดูผลย้อนหลัง ตรวจรายละเอียดที่พบ และส่งออกรายงาน</p></article>
     </div>
   </section>
   <section class="screens wrap" id="screens">
     <div class="section-title" data-reveal>
       <h2>ดูผลตรวจได้สามมุมมอง</h2>
-      <p>สลับดูภาพรวม เจาะรายละเอียดของผลตรวจ หรือย้อนดูประวัติจากหน้าจอจริงของแอป</p>
+      <p>สลับดูภาพรวม เปิดผลแยกตามระบบ หรือย้อนดูประวัติจากหน้าจอจริงของแอป</p>
     </div>
     <div class="walkthrough" data-reveal>
       <div class="steps" role="group" aria-label="หน้าจอสำหรับทดลอง">
         <button type="button" aria-pressed="true" data-step="dashboard">ภาพรวม</button>
-        <button type="button" aria-pressed="false" data-step="systems">ผลตรวจ</button>
+        <button type="button" aria-pressed="false" data-step="systems">ระบบ</button>
         <button type="button" aria-pressed="false" data-step="history">ประวัติ</button>
         <button type="button" id="expand-screen" class="expand-screen" aria-haspopup="dialog">ขยายภาพ <span aria-hidden="true">↗</span></button>
       </div>
@@ -95,8 +96,8 @@
     </div>
   </section>
   <section class="download wrap" id="download" data-reveal>
-    <div><p class="eyebrow"><span></span> Windows 10 และ 11 · x64</p><h2>เริ่มตรวจระบบของคุณ</h2><p>เริ่มด้วยการตรวจเครื่องนี้หรือเพิ่มเป้าหมายของคุณเอง การตั้งค่าและประวัติอยู่บนเครื่อง Windows</p></div>
-    <div class="actions"><a id="release-link" class="button primary" href="./docs/quick-start.html">อ่านคู่มือติดตั้งบน Windows <span aria-hidden="true">↗</span></a><p id="release-status">ลิงก์ดาวน์โหลดจะเปิดเมื่อทดสอบแพ็กเกจและตรวจลายเซ็นผ่าน</p></div>
+    <div><p class="eyebrow"><span></span> Windows 10 และ 11 · x64</p><h2>เริ่มตรวจระบบของคุณ</h2><p>เพิ่มเป้าหมายของคุณเองเมื่อเปิดแอปครั้งแรก การตั้งค่าและประวัติการตรวจจะเก็บไว้ในเครื่อง</p></div>
+    <div class="actions"><a id="release-link" class="button primary" href="./docs/quick-start.html">อ่านคู่มือติดตั้งบน Windows <span aria-hidden="true">↗</span></a><p id="release-status">ลิงก์ดาวน์โหลดจะแสดงเมื่อเผยแพร่รุ่นนี้</p></div>
   </section>
 </main>
 <dialog class="screen-dialog" id="screen-dialog" aria-labelledby="screen-dialog-title">

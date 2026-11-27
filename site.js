@@ -1,6 +1,6 @@
 const steps = {
   dashboard: ["หน้าภาพรวมการตรวจรอบเช้า", "ดูผลตรวจรอบล่าสุดและหาชุดตรวจที่ต้องติดตาม"],
-  systems: ["หน้ารายละเอียดผลตรวจจำลอง", "เปิดผลตรวจแต่ละเป้าหมายเพื่อดูรายละเอียดและข้อแนะนำ"],
+  systems: ["หน้าระบบพร้อมผลตรวจหน่วยความจำจำลอง", "เปิดหน้าระบบเพื่อดูเป้าหมายและผลตรวจของแต่ละรายการ"],
   history: ["รายการตรวจย้อนหลังในหน้าประวัติ", "เปิดผลตรวจรอบก่อนเพื่อเทียบกับผลล่าสุด"],
 };
 
@@ -80,9 +80,9 @@ const runStatus = document.querySelector("#sample-status");
 const runProgress = document.querySelector("#sample-progress");
 const runResults = document.querySelector("#sample-results");
 const sampleTargets = [
-  { name: "เครื่อง Windows ตัวอย่าง", state: "ปกติ", detail: "RAM ใช้งาน 46% พื้นที่ไดรฟ์ใช้ไป 62%" },
-  { name: "พอร์ตฐานข้อมูลตัวอย่าง", state: "เฝ้าระวัง", warning: true, detail: "ปลายทางปฏิเสธการเชื่อมต่อ TCP" },
-  { name: "เว็บไซต์ตัวอย่าง", state: "ปกติ", detail: "HTTP 200" },
+  { name: "หน่วยความจำ Linux", state: "ปกติ", detail: "พร้อมใช้งาน 40%" },
+  { name: "หน่วยความจำ Windows", state: "เฝ้าระวัง", warning: true, detail: "ใช้งาน 82% · เกินเกณฑ์เฝ้าระวัง 80%" },
+  { name: "สถานะ HTTP", state: "ปกติ", detail: "HTTP 200" },
 ];
 
 runButton.addEventListener("click", async () => {
