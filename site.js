@@ -131,7 +131,7 @@ async function updateReleaseLink() {
           const link = document.querySelector("#release-link");
           link.href = url.href;
           link.textContent = "ดาวน์โหลดตัวติดตั้ง Windows ↓";
-          document.querySelector("#release-status").textContent = `รุ่น ${release.version} · Windows x64`;
+          document.querySelector("#release-status").textContent = `รุ่นทดลอง ${release.version} · Windows x64 · ยังไม่มีลายเซ็นดิจิทัล และยังไม่ได้ทดสอบติดตั้งบน Windows เครื่องใหม่`;
         }
       }
     }
