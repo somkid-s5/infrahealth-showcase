@@ -13,7 +13,7 @@
 | [เว็บแนะนำและทดลองใช้งาน](index.html) | [คู่มือติดตั้งบน Windows](docs/quick-start.html) |
 | [ดูวิดีโอสาธิต 52 วินาที](media/walkthrough.mp4) | [ชุดตรวจที่รองรับ](#ชุดตรวจที่รองรับ) |
 
-[ดาวน์โหลดรุ่นทดลองสำหรับ Windows](https://github.com/somkid-s5/infrahealth/releases/tag/v1.1.3-preview) — ตัวติดตั้งยังไม่มีลายเซ็นดิจิทัลและยังไม่ได้ทดสอบติดตั้งบน Windows เครื่องใหม่
+[ดาวน์โหลดรุ่นทดลองสำหรับ Windows](https://github.com/somkid-s5/infrahealth/releases/tag/v1.1.4-preview) — ตัวติดตั้งยังไม่มีลายเซ็นดิจิทัลและยังไม่ได้ทดสอบติดตั้งบน Windows เครื่องใหม่
 
 ## ชุดตรวจที่รองรับ
 
