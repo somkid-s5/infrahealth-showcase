@@ -122,7 +122,7 @@ runButton.addEventListener("click", async () => {
 async function updateReleaseLink() {
   if (window.location.protocol === "file:") return;
   try {
-    const response = await fetch(new URL("./release.json", document.baseURI));
+    const response = await fetch(new URL("./release.json", document.baseURI), { cache: "no-store" });
     if (response.ok) {
       const release = await response.json();
       if (release.download) {
