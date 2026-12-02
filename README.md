@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="media/social-preview.png" alt="InfraHealth รุ่นสาธารณะ แอปตรวจสุขภาพระบบสำหรับ Windows" width="100%">
+  <img src="assets/readme/cover.svg" alt="InfraHealth รุ่นสาธารณะ แอปตรวจสุขภาพระบบสำหรับ Windows" width="100%">
 </p>
 
 # InfraHealth — Public Showcase
