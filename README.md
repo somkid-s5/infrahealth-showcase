@@ -26,7 +26,7 @@ The current release metadata identifies **v1.1.4 Public Preview** for Windows x6
 | :---: | :---: | :---: |
 | [![Dashboard](media/dashboard.webp)](media/dashboard-clip.mp4) | [![Systems](media/systems.webp)](media/systems-clip.mp4) | [![History](media/history.webp)](media/history-clip.mp4) |
 
-All media uses demonstration data. The installed app starts with an empty configuration.
+The cover uses the current public landing page. All application media uses demonstration data. The installed app starts with an empty configuration.
 
 
 <!-- readme-gallery:start -->
