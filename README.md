@@ -28,6 +28,18 @@ The current release metadata identifies **v1.1.4 Public Preview** for Windows x6
 
 All media uses demonstration data. The installed app starts with an empty configuration.
 
+
+<!-- readme-gallery:start -->
+## Live website screenshots
+
+Captured from the public website by the repository screenshot workflow.
+
+### Public showcase
+
+![Public showcase](assets/readme/screenshots/home.png)
+
+<!-- readme-gallery:end -->
+
 ## Tech stack
 
 Static HTML, CSS and JavaScript, GitHub Pages, Python/Pillow and imageio-ffmpeg for media generation.
