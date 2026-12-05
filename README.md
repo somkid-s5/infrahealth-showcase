@@ -1,53 +1,55 @@
-<p align="center">
-  <img src="assets/readme/cover.svg" alt="InfraHealth รุ่นสาธารณะ แอปตรวจสุขภาพระบบสำหรับ Windows" width="100%">
-</p>
-
 # InfraHealth — Public Showcase
 
-**เว็บไซต์สาธิตและคู่มือสำหรับ InfraHealth Public Edition**
+**Try the Windows infrastructure health-check experience in your browser**
 
-[Live showcase](https://somkid-s5.github.io/infrahealth-showcase/) · [Application repository](https://github.com/somkid-s5/infrahealth)
+![InfraHealth showcase cover](assets/readme/cover.svg)
+
+[Live showcase](https://somkid-s5.github.io/infrahealth-showcase/) · [Interactive demo](https://somkid-s5.github.io/infrahealth-showcase/#demo) · [Thai documentation](README.th.md)
 
 ## Overview
 
-สั่งตรวจสุขภาพระบบแบบอ่านอย่างเดียวจากแอปเดียวบน Windows เพิ่มเป้าหมายของคุณเอง สั่ง **ตรวจรอบเช้า** แล้วเปิดดูประเด็นที่ต้องติดตามหรือส่งออกรายงาน
+The public website for InfraHealth presents the desktop application's read-only check workflows through an interactive demo, screenshots, short videos and installation documentation. It is a static demonstration site, not the desktop check engine.
 
-**Windows 10 และ 11 · x64 · เก็บประวัติการตรวจในเครื่อง**
+The current release metadata identifies **v1.1.4 Public Preview** for Windows x64. The installer is unsigned and clean-machine installation has not yet been verified.
 
-| สำรวจแอป | เริ่มใช้งาน |
-| --- | --- |
-| [เว็บแนะนำและทดลองใช้งาน](index.html) | [คู่มือติดตั้งบน Windows](docs/quick-start.html) |
-| [ดูวิดีโอสาธิต 52 วินาที](media/walkthrough.mp4) | [ชุดตรวจที่รองรับ](#features--ชุดตรวจที่รองรับ) |
+## Features
 
-[ดาวน์โหลดรุ่นทดลองสำหรับ Windows](https://github.com/somkid-s5/infrahealth/releases/tag/v1.1.4-preview) — ตัวติดตั้งยังไม่มีลายเซ็นดิจิทัลและยังไม่ได้ทดสอบติดตั้งบน Windows เครื่องใหม่
+- Browser-based demo of three sample checks.
+- Overview of memory, Active Directory, Oracle, hardware, SSH, SFTP and HTTP check families.
+- Installation and first-run guidance.
+- Short clips and a 52-second product walkthrough.
+- Release metadata maintained in [release.json](release.json).
 
-## Features — ชุดตรวจที่รองรับ
+## Product screenshots
 
-| ชุดตรวจ | สิ่งที่ตรวจได้ |
-| --- | --- |
-| หน่วยความจำเซิร์ฟเวอร์ | การใช้งานและหน่วยความจำที่พร้อมใช้บน Windows และ Linux |
-| Active Directory | การเข้าถึงตัวควบคุมโดเมนและสถานะการจำลองข้อมูล |
-| Oracle Database | Listener ฐานข้อมูล พื้นที่จัดเก็บ และการใช้งานระบบไฟล์ของเครื่องเมื่อเปิดใช้ |
-| ฮาร์ดแวร์ | สถานะตัวควบคุมและรายละเอียดชิ้นส่วนที่ชุดตรวจเข้าถึงได้ |
-| การตรวจบริการ | เครื่องและระบบไฟล์ผ่าน SSH การรับไฟล์ผ่าน SFTP และการตอบสนองของ HTTP API โดยตั้งเป็นเป้าหมายแยกกันได้ |
+| Morning round | Systems | History |
+| :---: | :---: | :---: |
+| [![Dashboard](media/dashboard.webp)](media/dashboard-clip.mp4) | [![Systems](media/systems.webp)](media/systems-clip.mp4) | [![History](media/history.webp)](media/history-clip.mp4) |
 
-## Product screenshots — ตัวอย่างหน้าจอ
+All media uses demonstration data. The installed app starts with an empty configuration.
 
-| ภาพรวมการตรวจรอบเช้า | ระบบ | ประวัติการตรวจ |
-| --- | --- | --- |
-| [![ภาพรวมการตรวจรอบเช้า](media/dashboard.webp)](media/dashboard-clip.mp4) | [![หน้าจอแสดงผลแยกตามระบบ](media/systems.webp)](media/systems-clip.mp4) | [![ประวัติการตรวจ](media/history.webp)](media/history-clip.mp4) |
+## Tech stack
 
-ภาพหน้าจอและวิดีโอใช้ข้อมูลสมมติ บนเว็บคุณกดตรวจตัวอย่างสามรายการและดูผลได้ ส่วนแอปที่ดาวน์โหลดจะเริ่มด้วยการตั้งค่าเปล่า
+Static HTML, CSS and JavaScript, GitHub Pages, Python/Pillow and imageio-ffmpeg for media generation.
 
-## เริ่มตรวจครั้งแรก
+## Getting started
 
-1. ติดตั้ง InfraHealth Public Edition แล้วเปิดเมนู **ตั้งค่า**
-2. เพิ่มเป้าหมายและสร้างโปรไฟล์ Credential แบบอ่านอย่างเดียวสำหรับชุดตรวจที่ต้องยืนยันตัวตน
-3. ทดสอบการเชื่อมต่อ สำหรับ SSH หรือ SFTP ให้เทียบและยืนยันลายนิ้วมือของกุญแจโฮสต์ก่อน
-4. สั่งตรวจเป้าหมายเพื่อดูผล หรือเปิดหน้าภาพรวมแล้วสั่ง **ตรวจรอบเช้า** เพื่อรันทุกเป้าหมายที่เปิดใช้งาน
+[Download the public preview](https://github.com/somkid-s5/infrahealth/releases/tag/v1.1.4-preview) and follow the [Windows quick-start guide](docs/quick-start.html). Use read-only credentials appropriate to the target, and verify SSH/SFTP host fingerprints.
 
-## Local development — ดูแลเว็บและสื่อสาธิต
+## Local development
 
-เว็บสาธิตเป็นเว็บไซต์ static ที่แยกจากตัวแอปเดสก์ท็อป เปิดเว็บในเครื่องโดยรัน `python -m http.server 8080` จากโฟลเดอร์หลักของ repo เว็บใช้เส้นทางแบบสัมพัทธ์เพื่อรองรับการเผยแพร่ในโฟลเดอร์ย่อย เมื่อเผยแพร่ตัวติดตั้งแล้ว ให้เพิ่ม URL ของไฟล์จาก GitHub Releases ใน `release.json`
+```bash
+python -m http.server 8080
+```
 
-ใช้ Python, Pillow และ imageio-ffmpeg แล้วรัน `python scripts/render-media.py` เพื่อสร้างภาพสำหรับแชร์ วิดีโอ คำบรรยาย และคลิปสั้นจากภาพหน้าจอที่ใช้ข้อมูลสมมติ
+Open http://localhost:8080. Relative paths support hosting beneath a GitHub Pages subdirectory.
+
+To regenerate media from the existing sample screenshots, install Pillow and imageio-ffmpeg and run:
+
+```bash
+python scripts/render-media.py
+```
+
+## Related projects
+
+[InfraHealth desktop application](https://github.com/somkid-s5/infrahealth) · [Engineering portfolio](https://www.smart-th.com)
